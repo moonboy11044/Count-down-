@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>New Year Countdown</title>
+  <style>
+    body {
+      background: black;
+      color: #00ff99;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+    }
+    #countdown {
+      text-align: center;
+    }
+    span {
+      color: #ff3b3b;
+    }
+  </style>
+</head>
+<body>
+
+<div id="countdown">
+  ⏳ New Year Loading… <br>
+  <span id="time"></span>
+</div>
+
+<script>
+const newYear = new Date(new Date().getFullYear() + 1, 0, 1, 0, 0, 0);
+
+function updateCountdown() {
+  const now = new Date();
+  const diff = newYear - now;
+
+  const hours = Math.floor(diff / (1000 * 60 * 60));
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("time").innerHTML =
+    `${hours}h : ${minutes}m : ${seconds}s`;
+
+  if (diff <= 0) {
+    document.getElementById("countdown").innerHTML = "🔥 HAPPY NEW YEAR 🔥";
+  }
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+</script>
+
+</body>
+</html>
